@@ -30,7 +30,34 @@
  ],
  "era_state_id": [
   ["keralam", 2018, "kerala"], ["keralam", 2026, "keralam"], ["chhattisgarh", 1998, "chhattisgarh"],
-  ["odisha", 2005, "orissa"]
+  ["odisha", 2005, "orissa"], ["toString", 2020, "toString"], ["constructor", 1998, "constructor"]
+ ],
+ "normalize_state_key": [
+  ["Odisha #", "odisha"], ["Ladakh @", "ladakh"], ["Delhi (NCT)", "delhi"],
+  ["Jammu & Kashmir (UT)*", "jammu and kashmir"], ["Dadra & Nagar Haveli", "dadra and nagar haveli"],
+  ["", ""], [null, ""]
+ ],
+ "normalize_district_key": [
+  ["Purba Medinipur", "eastmedinipur"], ["East Medinipur District", "eastmedinipur"],
+  ["The Dangs (Gujarat)", "dangs"], ["Kaimur (Bhabua) Zila", "kaimur"],
+  ["constructor", "constructor"], ["toString", "tostring"], ["", ""], [null, ""]
+ ],
+ "same_territory": [
+  ["keralam", "kerala", true], ["telangana", "andhra-pradesh", true],
+  ["telangana", "hyderabad-state", true], ["dnhdd", "daman-diu", true],
+  ["gujarat", "rajasthan", false], ["toString", "constructor", false],
+  ["toString", "toString", true]
+ ],
+ "is_valid_in_year": [
+  ["odisha", 2011, true], ["odisha", 2010, false], ["odisha", "2011-12", true],
+  ["orissa", 2010, true], ["orissa", 2011, false], ["odisha", null, false],
+  ["odisha", "bad", false], ["nowhere", 2020, false]
+ ],
+ "match_state_detail": [
+  ["Gujarat", "gujarat", "exact", 1.0],
+  ["Orissa", "odisha", "alias", 1.0],
+  ["UP", "uttar-pradesh", "alias", 1.0],
+  ["Utter Pradesh", "uttar-pradesh", "fuzzy", 0.9091]
  ],
  "merge_group": [["dnh", 2021, "dnhdd"], ["daman-diu", 2020, "dnhdd"], ["dnh", 2015, null], ["goa", 2021, null]],
  "normalize_region": [["Orissa", 1998, "orissa"], ["Uttarakhand", 1995, "uttar-pradesh"], ["Kerala", 2030, "keralam"], ["Narnia", 2000, null]],

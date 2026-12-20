@@ -80,7 +80,7 @@ function resolveStateForYear(id, year, { strict = true } = {}) {
   let current = id;
   if (y < STATE.get(id).first_year) {
     for (let i = 0; i <= Object.keys(PARENT).length; i++) {
-      const override = PARENT_BEFORE[current];
+      const override = has(PARENT_BEFORE, current) ? PARENT_BEFORE[current] : undefined;
       if (override && y <= override[0]) current = override[1];
       else if (has(PARENT, current)) current = PARENT[current];
       else break;
@@ -99,7 +99,7 @@ function resolveStateForYear(id, year, { strict = true } = {}) {
 function originState(id) {
   let current = id;
   for (let i = 0; i <= Object.keys(PARENT).length; i++) {
-    const parent = PARENT[current];
+    const parent = has(PARENT, current) ? PARENT[current] : undefined;
     if (parent === undefined || !STATE.has(current) || !STATE.has(parent)) return current;
     const p = STATE.get(parent);
     if (p.last_year === null || p.last_year + 1 !== STATE.get(current).first_year) return parent;
@@ -109,7 +109,7 @@ function originState(id) {
 }
 
 function eraStateId(id, year) {
-  const old = RENAMED_FROM[id];
+  const old = has(RENAMED_FROM, id) ? RENAMED_FROM[id] : undefined;
   const y = coerceYear(year);
   if (old === undefined || y === null) return id;
   return y < STATE.get(id).first_year ? old : id;
@@ -129,12 +129,12 @@ function lineage(id) {
   const stack = [id];
   while (stack.length) {
     const cur = stack.pop();
-    const nxt = [PARENT[cur]];
+    const nxt = has(PARENT, cur) ? [PARENT[cur]] : [];
     for (const m of MERGES) {
       if (m.members.includes(cur)) nxt.push(m.into);
       if (m.into === cur) nxt.push(...m.members);
     }
-    if (PARENT_BEFORE[cur]) nxt.push(PARENT_BEFORE[cur][1]);
+    if (has(PARENT_BEFORE, cur)) nxt.push(PARENT_BEFORE[cur][1]);
     for (const n of nxt) if (n && !seen.has(n)) { seen.add(n); stack.push(n); }
   }
   lineageCache.set(id, seen);
@@ -196,7 +196,7 @@ function rawKey(name) {
 }
 
 function districtKey(name) {
-  return rawKey(name).split(" ").filter(Boolean).map((w) => DIRECTION_SYNONYMS[w] || w).join(" ");
+  return rawKey(name).split(" ").filter(Boolean).map((w) => (has(DIRECTION_SYNONYMS, w) ? DIRECTION_SYNONYMS[w] : w)).join(" ");
 }
 
 // Python's difflib.SequenceMatcher(None, a, b).ratio(), for strings under 200
@@ -399,7 +399,7 @@ function districtForYear(id, year) {
     for (const parent of periods[0].parents) add(districtForYear(parent, y));
     return out;
   }
-  for (const nxt of DISTRICT_SUCCESSOR[id] || []) add(districtForYear(nxt, y));
+  for (const nxt of has(DISTRICT_SUCCESSOR, id) ? DISTRICT_SUCCESSOR[id] : []) add(districtForYear(nxt, y));
   return out;
 }
 
@@ -419,7 +419,7 @@ function districtKeys() {
     const own = districtKey(p.name);
     rows.push([own, "exact", p]);
     const seen = new Set([own]);
-    const others = [strip(p.id), ...[...namesById.get(p.id)].sort(), ...(oldIds[p.id] || []).map(strip)];
+    const others = [strip(p.id), ...[...namesById.get(p.id)].sort(), ...(has(oldIds, p.id) ? oldIds[p.id] : []).map(strip)];
     for (const other of others) {
       const k = districtKey(other);
       if (k && !seen.has(k)) { seen.add(k); rows.push([k, "alias", p]); }

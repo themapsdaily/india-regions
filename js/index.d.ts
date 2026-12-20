@@ -35,15 +35,38 @@ export interface Match {
   via: string | null;
 }
 
+export interface StateMerge {
+  into: string;
+  members: string[];
+  from_year: number;
+  population_share_2011?: Record<string, number>;
+}
+
+export interface DistrictEvent {
+  year: number;
+  date: string | null;
+  kind: string;
+  from: string;
+  to: string;
+  from_state: string;
+  to_state: string;
+  source?: string | null;
+  confidence?: string | null;
+}
+
 export const DATA_VERSION: string;
 export const STATES: State[];
 export const DISTRICTS: DistrictPeriod[];
 export const PARENT: Record<string, string>;
+export const PARENT_BEFORE: Record<string, [number, string]>;
 export const SUCCESSOR: Record<string, string>;
 export const RENAMED_FROM: Record<string, string>;
+export const MERGES: StateMerge[];
 export const STATE_ALIASES: Record<string, string>;
 export const DISTRICT_ALIASES: Record<string, string>;
+export const DISTRICT_EVENTS: DistrictEvent[];
 export const DISTRICT_SUCCESSOR: Record<string, string[]>;
+export const DIRECTION_WORDS: Set<string>;
 
 export function getState(id: string): State | null;
 export function statesInYear(year: Year): State[];
